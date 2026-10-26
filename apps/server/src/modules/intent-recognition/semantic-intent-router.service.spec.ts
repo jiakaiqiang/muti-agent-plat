@@ -399,11 +399,13 @@ test('semantic understanding uses the restricted runtime builder with exact sour
   assert.equal(input.inputBudgetScope.actorId, 'user-1');
   assert.equal(input.invocationId, 'correction-invocation');
   assert.equal(input.admissionClass, 'routing');
+  assert.deepEqual(input.budget, { maxInputTokens: 12_000, maxOutputTokens: 3_000, maxTotalTokens: 15_000 });
   assert.equal(input.writeModeOverride, 'none');
   assert.equal(input.taskRequiresCodeChanges, false);
   assert.deepEqual(input.workspace.capabilities, { read: false, write: false, command: false, test: false });
   assert.deepEqual(input.expectedOutput, { kind: 'intent_understanding', schemaVersion: '1.0' });
   const envelope = fixture.lastEnvelope()!;
+  assert.equal(envelope.budget.inputTokens, 12_000);
   assert.equal(envelope.L1.currentUserMessage, '超时改为 30 分钟');
   assert.match(envelope.L0.systemRules[0], /intent_understanding@1.0/);
   assert.match(JSON.stringify(envelope.L5), /event-1/);
@@ -455,8 +457,12 @@ test('understanding supplies distinct resume and executing-continuation rules wi
     assert.match(rules, /Use enqueue_follow_up for existing-requirement additions or continuation/);
     assert.match(rules, /Missing approval is a server execution gate, not a different intent; enqueue_follow_up grants no approval/);
     assert.match(rules, /In EXECUTING, continuation uses enqueue_follow_up, not resume\/acknowledge: merge it with additions; alone emit one segment with requestedEffects=\[\]/);
-    assert.match(rules, /Split distinct goals, not modifiers/);
-    assert.match(rules, /Maintaining the current state is a qualifier of the accompanying request, not a new transition or segment/);
+    assert.match(rules, /Generic no-modification\/only-explain bans: \{effectKind:modify_source,object:\{kind:workspace,refId:<L0 workspace\.workspaceId>\},scope:message,evidenceRefs:\[<evidence ref>\]\}/);
+    assert.match(rules, /Specific-object bans stay object-specific/);
+    assert.match(rules, /Negated stop\/cancel\/pause\/create-task imply no prohibitions/);
+    assert.match(rules, /Explanation\/remember\/continue imply no modify_source/);
+    assert.match(rules, /explicit implementation\/modification retains effects/);
+    assert.ok(envelope.L0.systemRules.reduce((total, rule) => total + rule.length, 0) <= 4206);
     assert.doesNotMatch(rules, /H01|H03|H11|登录模块照常推进|暂停原因已经消除/);
     const input = fixture.inputs[0] as CapturedRuntimeInput & Record<string, any>;
     assert.equal(input.writeModeOverride, 'none');

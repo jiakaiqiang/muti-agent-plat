@@ -4,17 +4,29 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { intentUnderstandingExample, type CollaborationEvent, type IntentPlanStepRecord, type IntentRouteRevision,
-  type IntentRoutingRecord, type IntentUnderstandingOutput, type SessionDetail, type SessionFollowUpMessage } from '@agent-cluster/shared';
+  type IntentRoutingRecord, type IntentSegment, type IntentUnderstandingOutput, type SessionDetail, type SessionFollowUpMessage } from '@agent-cluster/shared';
 import { ContextManagementService } from '../context-management/context-management.service.js';
 import { PersistenceService } from '../persistence/persistence.service.js';
 import { IntentUnderstandingRoutingService } from '../intent-recognition/intent-understanding-routing.service.js';
 import { SessionLifecycleStore } from '../runtimes/session-lifecycle-store.js';
-import { IntentPlanCommitService } from './intent-plan-commit.service.js';
+import { enforceableIntentProhibitions, IntentPlanCommitService } from './intent-plan-commit.service.js';
 import { assertIntentExecutionCurrent } from './intent-execution-guard.js';
 import { IntentAuthorizationRetryService } from './intent-authorization-retry.service.js';
 import { issueTestAuthority, testRunnerBinding } from './intent-test-authority.js';
 import { seedApprovedResume } from './intent-resume.fixture.js';
 import { seedFailedRetry } from './intent-retry.fixture.js';
+
+test('production prohibition binding keeps only message-scoped workspace prohibitions', () => {
+  const workspace: IntentSegment['prohibitions'][number] = { effectKind: 'modify_source', object: { kind: 'workspace', refId: 'workspace-1' }, scope: 'message', evidenceRefs: ['request'] };
+  const retained = enforceableIntentProhibitions([{ prohibitions: [
+    workspace,
+    { ...workspace, object: { kind: 'source', refId: null } },
+    { ...workspace, scope: 'work_item' },
+    { ...workspace, effectKind: 'answer' },
+    { ...workspace, object: { kind: 'workspace', refId: 'other-workspace' } }
+  ] }], 'workspace-1');
+  assert.deepEqual(retained, [workspace]);
+});
 
 test('R8 production retry binds the real failure checkpoint and dispatches the shared port once', async t => {
   const f = await fixture(t, 'constraint', output => {

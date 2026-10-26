@@ -3,7 +3,7 @@ import { canRetryIntentAuthorization, isReadOnlyAnswerScope } from '@agent-clust
 import { isDeepStrictEqual } from 'node:util';
 import { ConflictException, Injectable, Optional } from '@nestjs/common';
 import type { AgentTask, Artifact, ClarifyIntentRoutingInput, CollaborationEvent, DecisionRecord, IntentContextSnapshot, IntentEffectGrant, IntentPlanStepRecord, IntentResolutionReceipt,
-  IntentRouteRevision, IntentRoutingRecord, LogicalOperation, RetryIntentAuthorizationInput, SessionDetail, SessionFollowUpMessage, ValidatedRoutePlan, WorkItem } from '@agent-cluster/shared';
+  IntentRouteRevision, IntentRoutingRecord, IntentSegment, LogicalOperation, RetryIntentAuthorizationInput, SessionDetail, SessionFollowUpMessage, ValidatedRoutePlan, WorkItem } from '@agent-cluster/shared';
 import { appendDecisionInDraft, routingBusinessFingerprint } from '../context-management/context-management.service.js';
 import { decisionSetHash, effectiveDecisions } from '../context-management/effective-decisions.js';
 import { EventsService } from '../events/events.service.js';
@@ -35,6 +35,12 @@ const collections = ['sessions', 'sessionLifecyclesBySession', 'intentRoutingRec
   'sessionStopRequestsBySession', 'workflowRuntime', 'runtimeInvocationsBySession', 'workspaceWritebacks'];
 const localActions = ['create_initial_work_item', 'create_related_work_item', 'create_independent_work_item', 'record_information', 'record_constraint'];
 export type IntentCommitResult = { routing: IntentRoutingRecord; plan: ValidatedRoutePlan; idempotentReplay: boolean; event?: CollaborationEvent; additionalEvents?: CollaborationEvent[] };
+
+/** Selects the message-scoped prohibitions that production can bind to this workspace. */
+export function enforceableIntentProhibitions(segments: Pick<IntentSegment, 'prohibitions'>[], workspaceId: string) {
+  return segments.flatMap(segment => segment.prohibitions.filter(item =>
+    item.scope === 'message' && item.effectKind !== 'answer' && item.object.kind === 'workspace' && item.object.refId === workspaceId));
+}
 
 /** Accepts a persisted proposal identity only, never a caller-supplied plan or authority. */
 @Injectable()
@@ -161,8 +167,7 @@ export class IntentPlanCommitService {
         scopePolicy: { grants, resources: authority.resources, phaseAllowed: [...allowedEffects],
           toolAllowed: [...allowedEffects], workspaceAllowed: [...allowedEffects], runtimeAllowed: allowedEffects.filter(effect => ['run_tests', 'write_artifact'].includes(effect) ? availableTests : availableAnswer),
           // Transaction-local mutations and the tool-free answer executor cannot write workspace resources.
-          enforceableProhibitions: understanding.segments.flatMap(segment => segment.prohibitions.filter(item =>
-            item.scope === 'message' && item.effectKind !== 'answer' && item.object.kind === 'workspace' && item.object.refId === session.workspaceId)) } });
+          enforceableProhibitions: enforceableIntentProhibitions(understanding.segments, session.workspaceId) } });
       let resumeBinding: import('@agent-cluster/shared').IntentResumeBinding | undefined;
       if (retryFailure) {
         plan.validation.errorCodes = plan.validation.errorCodes.filter(code => code !== 'RETRY_CHECKPOINT_REQUIRED');
