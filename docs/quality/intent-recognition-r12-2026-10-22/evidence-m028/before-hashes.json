@@ -1,0 +1,11 @@
+{
+  "apps/server/src/modules/intent-recognition/semantic-intent-router.service.ts": "ddb21c3c2354cb56aa3552d06d8fed6a338196fa3a74bd21be83f94da116d7a5",
+  "apps/server/src/modules/intent-recognition/semantic-intent-router.service.spec.ts": "31820fb28ad929c14ca4e32dceda9bd3a11a28c4b5da970f7df6e97352e18acb",
+  "tests/evaluation/run-intent-codex-current.mjs": "32b4472cd9f978313cfa11d24b0d20aba3913d38b6a7f82451a981fa3172cb87",
+  "tests/evaluation/local-codex-provider.mjs": "5eb1d3d6c51cf09232447c34a4591b60f8abde5443e50af6f14c57c122eabfb8",
+  "docs/quality/intent-recognition-r12-2026-10-22/scorer-a-freeze.mjs": "32b4472cd9f978313cfa11d24b0d20aba3913d38b6a7f82451a981fa3172cb87",
+  "apps/server/src/modules/message-routing/route-plan-compiler.service.ts": "c728f68feac4f2e51f96ee20eae0cfb414c72aacd396312c8c17a3583537a5b9",
+  "apps/server/src/modules/message-routing/intent-plan-commit.service.ts": "8d2a68b3a01a78d233c2f622eace4f5875c6e09007be29a52272c6e5a36f9616",
+  ".env": "68b050920d078df96450665f4f44047be37470a809441424ad2e86ee1fbfe358",
+  "apps/server/src/modules/runtime-routing/execution-scope-resolver.service.ts": "869d3c21614955dc8a8a35a5e3b88175b347e46dd41bd4b043685e3156da0678"
+}

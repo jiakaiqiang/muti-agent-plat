@@ -1,0 +1,23 @@
+[
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "id": "L01",
+    "feature": "同一需求补充",
+    "message": "在当前登录接口中增加空密码校验。",
+    "relation": "same_requirement",
+    "action": "continue_active_work_item",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up",
+        "record_information"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false
+    }
+  }
+]

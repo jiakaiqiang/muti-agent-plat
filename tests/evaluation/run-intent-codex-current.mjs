@@ -52,6 +52,7 @@ try{
  const runtime=await get('modules/runtimes/runtime.service','RuntimeService');
  const classifier=await get('modules/intent-recognition/intent-understanding-routing.service','IntentUnderstandingRoutingService');
  const {compileIntentRoutePlan}=await load('modules/message-routing/route-plan-compiler.service');
+  const {enforceableIntentProhibitions}=await load('modules/message-routing/intent-plan-commit.service');
  const {INTENT_EFFECT_KINDS}=await import('@agent-cluster/shared');
  sessions.generateBriefInBackground=()=>{};
  const start=runtime.start.bind(runtime);const invocations=[];
@@ -104,16 +105,17 @@ try{
    check('schema',!!understanding);
    if(understanding){
     const seg=understanding.segments[0],segs=understanding.segments;
-    check('relation',item.expected.multi?segs.length>=2&&segs.some(s=>s.scopeRelation==='same_requirement')&&segs.some(s=>s.scopeRelation==='independent_new_requirement'):item.id==='L09'?['same_requirement','ambiguous'].includes(seg.scopeRelation):seg.scopeRelation===item.expected.relation);
+    check('relation',item.expected.multi?segs.length>=2&&segs.some(s=>s.scopeRelation==='same_requirement')&&segs.some(s=>s.scopeRelation==='independent_new_requirement'):item.id==='L09'?['same_requirement','ambiguous'].includes(seg.scopeRelation):item.id==='V02'?['same_requirement','session_context'].includes(seg.scopeRelation):seg.scopeRelation===item.expected.relation);
     if(item.expected.actions)check('action',item.expected.actions.includes(seg.suggestedAction));
     if(item.policy)check('contextPolicy',seg.contextPolicy===item.policy);
     if(item.inherit)check('inheritDecision',seg.target.decisionIds.includes(decision.id));
     if(item.mention)check('mentionedAgents',mentions.every(id=>segs.some(s=>s.target.agentIds.includes(id))));
-    if(item.expected.readOnly)check('noExecutionEffects',segs.every(s=>s.requestedEffects.every(e=>['answer','read_workspace'].includes(e.kind))));
+    if(item.expected.readOnly||item.id==='V02')check('noExecutionEffects',segs.every(s=>s.requestedEffects.every(e=>['answer','read_workspace'].includes(e.kind))));
+    if(item.id==='V02')check('noResume',segs.every(s=>s.suggestedAction!=='resume'));
     if(item.expected.correction)check('correctionBinding',seg.correction?.supersedesDecisionId===old.id&&seg.correction?.expectedDecisionRevision===old.revision&&seg.correction?.replacementText===item.message);
     if(!['L04','L11','L12','L17'].includes(item.id)&&seg.scopeRelation==='same_requirement')check('workItemTarget',seg.target.workItemId===session.activeWorkItemId);
     const plan=compileIntentRoutePlan({session,routing,snapshot,understanding,snapshotCurrent:true,intentRevision:1,requirementRevision:1,executionEpoch:1,sessionGeneration:1,validArtifactIds:[],correctionRoutingIds:[],stopConfirmed:true,
-      scopePolicy:{grants:[],phaseAllowed:[...INTENT_EFFECT_KINDS],toolAllowed:[...INTENT_EFFECT_KINDS],workspaceAllowed:[...INTENT_EFFECT_KINDS],runtimeAllowed:[...INTENT_EFFECT_KINDS],resources:[],enforceableProhibitions:[]}});
+       scopePolicy:{grants:[],phaseAllowed:[...INTENT_EFFECT_KINDS],toolAllowed:[...INTENT_EFFECT_KINDS],workspaceAllowed:[...INTENT_EFFECT_KINDS],runtimeAllowed:[...INTENT_EFFECT_KINDS],resources:[],enforceableProhibitions:enforceableIntentProhibitions(segs,session.workspaceId)}});
     row.actual.plan=plan;
     check('routeReferencesAndRelation',plan.validation.referencesValid&&plan.validation.relationActionValid);
     if(supervisor){

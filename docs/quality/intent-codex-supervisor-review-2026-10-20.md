@@ -831,3 +831,104 @@ R10 阶段总结：带效果的追加需求从服务端到双端界面已接通�
 - 偏离的原因：R5 收尾时监督方推荐了「新链路执行器」方向，之后每轮都是「补下一个缺口」；用户每次批准的是具体决策，「整体要不要往这个方向走」监督方没有单独拿出来问过，也没有指出它违背了最初约束。这是监督方的失误。
 
 **用户决定（2026-10-22）：回到最初目标。** R6–R10 先提交保存，不再往上加功能；接下来只做识别本身，从 R5 留下的两个问题开始（3 次采样路由结构只有 26/45 一致；V02 的期望范围）。见收件箱 M-021。
+
+提交：R9–R10c 已提交为 `5d1c979`（代码）、`eb2ac1b`（文档），未推送。
+
+## M-021 复核（R12 离线分析）
+
+结论：**通过，但有一处归因需要修正。**
+
+- 19 道不稳定题逐题归因：10 道纯属模型输出波动（a）；9 道同时有禁止项被放大的问题（a+b）。V02 建议改为同时接受 `session_context` 和 `same_requirement` 两种合法结构，有设计 §6.2 依据，同意。
+- **需要修正的地方**：报告认为空的 `enforceableProhibitions` 只是评测夹具的放大效应，生产上不会发生。监督方读代码确认，生产规则（`intent-plan-commit.service.ts:164-165`）只把 `scope=message`、`object.kind=workspace` 且 `refId` 等于会话 workspaceId 的禁止项算作可执行；`execution-scope-resolver.service.ts:22-24` 对 `object.kind=unresolved` 的禁止项一律报 `PROHIBITION_NOT_ENFORCEABLE`。R5 里模型输出的禁止项大多是 `{kind:'source', refId:null}` 或 `unresolved`（例如 H02 的 `modify_source`），**这类禁止项在生产里同样会被 blocked**。所以 (b) 不全是夹具问题，有一部分是真实的生产行为：模型表达禁止项的方式，和服务端能执行的形状对不上。
+- 推论：把夹具改成生产形状是对的，但只能消除一部分 blocked；剩下的属于识别层可以改进的问题——当用户明确说「不要改代码」时，禁止项应该指向快照里给出的工作区对象。这仍在「识别优化」范围内，不涉及工作流功能。
+
+## M-022 复核（R12 第一步）
+
+- **A 通过**：禁止项筛选提取为 `enforceableIntentProhibitions()`，生产和判分共用，提交层单测 32/32；V02 改为双合法期望；判分冻结为 `32B4472C…`。
+- **B 通过，结论很明确**：用新判分离线重算 R5-5 的 225 个样本，19 道不稳定题里 **0 道**因夹具修正变稳定，路由结构一致仍是 26/45。225 个样本中没有一个禁止项指向 `workspace` 对象，全部是 `source/null`、`unresolved` 等生产也执行不了的形状。这证实了监督方对 M-021 的修正：不稳定完全来自模型输出，改提示词是对的方向。V02 由 0/3 变为 3/3。
+- **C 不通过（冻结作废）**：候选替换掉的原规则，前半句是 R5 用来修 H02 / H03 / L06 / L07 / L16 的分段规则（R5-A 候选就是因为缺这一句，H02 才失败的）。新规则只保留了禁止项部分，分段约束整条消失，报告没有提到这一点。另外「without an explicit effect emit requestedEffects=[]」说得太宽，可能让「加空密码校验」这类请求不再输出 `modify_source`，影响 R10 的源码授权触发。Codex 也没有做允许的 20 次探索，候选没有任何模型输出作为证据。见 M-023。
+
+## M-023 复核（R12 候选修正）
+
+- 规则文本合格：分段、禁止项、效果三部分都保留了（`semantic-intent-router.service.ts:66`），L0 总字符数 4206 → 4171，净减 35。单测 25/25，typecheck 和 build 通过。
+- **探索 13 次全部没有调用模型**，状态都是 `BLOCKED / INTENT_INPUT_BUDGET_EXCEEDED`。Codex 的结论是「没有观察到退步」，字面上没错，但它漏掉了真正的问题：
+  - 最小的 L01：估算输入 5150 + 输出预留 1500 = 6650，超过有效上限 5400（`maxInputTokens 6000` 减安全余量 600）。
+  - 也就是说，**R6 的预算闸门让新链路识别每一次都超限**，不管内容是什么，单是固定提示词就有约 5000 token。R6 选的 6000 是识别调用原来的配置值，但 R6 把输出预留也算进了比较，导致这个预算实际上一次都放不过。
+  - R7–R10 一直靠夹具验证，从来没有真正调用过 `understand()`，所以这个问题拖到现在才暴露。这是 R6 交付时监督方漏掉的。
+- **用户决定（2026-10-22）：调高识别预算**，只改 `understand()` 自己的预算数字，保留闸门。见 M-024。
+
+## M-024 复核
+
+- **预算修正通过**：`understand()` 改为 12000 / 3000 / 15000，公式不变（安全余量 10% → 有效上限 10800）。普通题 6650、B01 9904，都在上限以内；超大输入仍会产生 R6 的确认卡。回归测试直接调用实际的 `InputBudgetStore.assert()`，覆盖普通题、B01 和超大三种形状，以后不会再出现「闸门永远关着」。定向 29/29，typecheck、build 通过。
+- 提示：B01 只剩约 900 token 余量，大会话再增长一些就会触发确认卡。这是预期行为，不是缺陷。
+- **探索没有拿到模型输出，原因是上游故障，不是我们的代码**：L01 的请求已经带 12000 预算真正发出，2 次都返回 HTTP 502（`CODEX_EVALUATION_TIMEOUT` / stream disconnected），评测脚本进入熔断冷却，Codex 按 STOP-001 停止，没有继续消耗额度。处理得当。
+- **结论**：R12 候选（`DDB21C3C…`）已冻结，但仍然**没有一次真实模型输出**作为证据。下一步必须等本地 Codex 上游恢复，先重跑这 12 题的小规模探索，确认分段、禁止项、`modify_source` 都没有退步，然后才能写留出集、做正式评测。
+- 额度：周额度已用 60%，主要是 Codex 自身执行的消耗。正式评测还需要约 264 + 3N 次调用，开始前要再确认一次额度。
+
+## 下发 M-025 与新留出集 v4（2026-10-22）
+
+- 用户确认上游已恢复。M-025：先用 L01 做一次健康检查，再把 12 题探索重跑一遍（≤ 20 次调用），并和 R5-5 current 的结果逐题对照；发现退步时允许再改一次 L0 规则。
+- 监督方在 r12c 冻结后写好了新留出集 `tests/evaluation/intent-holdout-v4-2026-10-22.mjs`（W01–W12），重点覆盖 R12 改动涉及的几类情况：只有明确否定才产生禁止项、偏好与解释不推断效果、明确实现要求保留 `modify_source`、限定语不另成段，措辞都是新的。格式与 v3 相同，冻结的检查项可以直接复用。M-025 明确禁止 Codex 在探索阶段读取这个文件。
+- 正式评测时需要改判分脚本，把题集导入换成 v4（判分哈希会变），这一步放在探索通过之后单独做。
+
+## M-025 复核
+
+- 执行合规：先做健康检查（L01 通过），再跑探索；L03、L06 连续两题没有输出，按 STOP-001 停止，共 7 次调用。没有读取 v4 留出集。
+- 拿到的真实输出只有 L01 两次：1 段，保留了 `modify_source`，没有禁止项，纯编译为 `needs_clarification / EFFECT_TARGET_UNRESOLVED`，和 R5-5 三次结果相同。至少说明「明确实现要求仍保留效果」这条没有退步；分段和禁止项两类还没有证据。
+- **失败的真实原因（监督方读 provider 日志确认）**：`provider-3.jsonl`、`provider-6.jsonl` 的报错是 `Selected model is at capacity. Please try a different model.`，前面伴随 WebSocket 超时。这是评测所用模型（本机 Codex 配置的 gpt-6-astra/high）容量不足，不是网络抖动，也不是我们的代码。从 10-22 15:28 到 10-23 一直如此。
+- 结论：继续等待，或者换评测模型，这需要用户决定。换模型的话，R12 的「优化前 / 优化后」必须在同一个新模型上跑，组内对比仍然公平；但和 R5 及更早的成绩就不再可比，只能作为参考。
+- **用户决定（2026-10-23）：评测模型换成 gpt-6.1-sol，reasoning 保持 high。** R12 的优化前 / 优化后都在 sol 上跑；R5 及之前的成绩（astra）只作参考，不和 R12 直接相减。见 M-026。
+- 评测桥 `tests/evaluation/local-codex-provider.mjs:23` 调用 `codex exec` 时没有传 `-m`，用的是 `~/.codex/config.toml` 的全局默认值；manifest 里写死的 `model: 'local config: gpt-6-astra/high'` 也只是文字，并不是实际读取的。M-026 改为由环境变量显式指定，并记录实际使用的模型。
+
+## M-026 复核
+
+- **评测桥改动通过**：`local-codex-provider.mjs:13-18` 读两个环境变量，设置了才追加 `-m` / `-c model_reasoning_effort=…`，不设置时参数与原来完全一致；`provider-meta.json` 已写出 `gpt-6.1-sol / high`。runner、`apps/server` 没有新改动，没有读 v4 留出集，没有改 L0。
+- **健康检查失败的原因与报告的说法不同**：两次 L01 都是同一个过程——WebSocket 重连 5/5 全部超时 → 回退 HTTPS → 恰好 150 秒被评测桥的 `CODEX_EVALUATION_TIMEOUT` 杀掉（02:58:04→03:00:34、03:00:34→03:03:04）。日志里**没有** `at capacity`，也没有任何模型侧报错。也就是说 HTTPS 那条路还没来得及返回，就被我们自己的超时截断了；这不能证明 sol 不可用。
+- **更正 M-025 复核**：上面写「`provider-3`、`provider-6` 报 at capacity」不准确。实际 r12d 有两类失败：`provider-3/4`（L03）是上述 WebSocket 超时 → 150 秒截断，`provider-5/6`（L06）才是 `Selected model is at capacity`。所以「全部是模型容量问题」的结论只对一半，另一半和本次 sol 的失败是同一种传输问题。连成功的 L01 也有 3 次 WebSocket 重连，说明这条 WebSocket 链路本身就不稳。
+- 证据缺口：超时分支 `reject` 时没有保存 `stderr`，被截断时 Codex 已打出的错误看不到；能否在 HTTPS 上拿到结果，现有数据回答不了。
+- 未验证：`-m gpt-6.1-sol` 对评测所用的 CLI 是否有效。评测 CLI（`~/.local/codex-cli`）版本是 0.163.0，和本仓库 Codex 线程记录的 `cli_version` 相同，模型名大概率能识别；但日志里没有确认实际模型的字段，仍算推断。
+- STOP-001 禁止「为了凑数据改超时配置」，所以加大超时要用户放行。**用户决定（2026-10-23）：评测超时改为 300 秒，超时时保存 stderr 末尾，在 sol 上重跑 L01 健康检查（≤ 2 次），通过后再按 M-026 做探索。** 见 M-027。
+
+## M-027 复核
+
+- **评测桥改动通过**：`local-codex-provider.mjs:15` 超时 300000，`:34` 超时时带上 stderr 末尾，`provider-meta.json` 记录了 `timeoutMs`。没有改 runner、判分、L0，没读 v4 留出集，总调用 13 次（≤ 20）。
+- **超时诊断得到证实**：13 次调用全部拿到真实输出，耗时 68–211 秒，其中 9 次走了 HTTPS 回退，而且这 9 次都超过 150 秒。按原来的 150 秒超时，这 9 次都会被截断。sol 是可用的，之前的失败是评测桥自己超时太短。
+- **Codex 的「11/12 通过」不代表 R12 的目标达成**。判分只检查关系、动作和引用是否合法，不检查纯编译结果；按纯编译结果，12 题里有 5 题在生产中会被 `blocked / PROHIBITION_NOT_ENFORCEABLE`：
+  - **L03、L15、B01（只解释 / 只分析，不要修改）**：禁止项是 `modify_source/source/null` 等，**没有一题指向 `workspace` + `default-workspace`**。监督方查了 L03 的原始请求，`L0.workspace.workspaceId = "default-workspace"` 明确给到了模型，规则「For explicit workspace bans use L0 workspace.workspaceId」也在 L0 里，模型 3/3 没照做。R12 这条规则在 sol 上的实际效果为零。
+  - **L07（「不要创建新任务，请继续」）、L16（「不要停止，按原计划继续」）**：模型把否定的流程动作当成了效果禁止项（`write_artifact/unresolved`、`run_command/unresolved`），本来只是继续执行，结果被 blocked。现有规则「Only an explicit current-message negation creates a prohibition」字面上反而允许这种输出，规则本身有缺口：「不要停止 / 不要新建任务」否定的是流程动作，不是效果。
+  - 对照 R5-5（astra）：L03、L15 在 R5 也是 blocked，所以这不算 R12 带来的退步，但也说明 R12 的改动没有解决它要解决的问题。
+- **V04 拆段**（原始输出已核对）：「继续按计划做」和「加请求频率限制」被拆成两段，违反了现有规则「In EXECUTING … merge it with additions」，编译出 `MULTI_SEGMENT_CONFIRMATION_REQUIRED`。只有 1 个样本，是不是稳定问题还不能确定。
+- **其余题正常**：L01、L06、H03 都保留了 `modify_source`；H02、V05 是 `answer`，没有多余的禁止项；V02 没有效果、没有 resume，编译为 `applicable`。
+- 结论：M-027 的执行合规，但 Codex 判断「没有明显问题、保持 r12c 冻结」不成立。L0 的那一次修改机会还没用。下一步方向需要用户决定，见对话。
+
+## 后续计划（2026-10-23，待用户确认）
+
+按最初目标还差三件事：禁止项推断的修正、在 sol 上做优化前后对比、写对比报告。完整清单在仓库根目录 `TASK.md` 的「意图识别优化 R12 收尾」一节；阶段 1 的指令是收件箱 M-028。
+
+**用户决定（2026-10-23）**：
+- D4：纯编译结果作为通过标准，写进最终报告。
+- D1：执行 M-028，这是最后一次 L0 修改。
+- D2：M-028 修不好就记为已知限制，不做服务端规范化。
+- D3：**不做正式评测**。
+
+由此产生的后果要在最终报告里写清楚：最初目标里的「优化前后对比报告」只能基于开发探索数据，sol 上没有「优化前」数据，也没有留出集成绩，所以这份报告不是正式对比；R5 的正式成绩（astra，留出集 V3 9/12 → 11/12）仍是唯一一份留出集上的前后对比。M-028 通过后直接写收尾报告。
+
+## M-028 复核
+
+- **按 M-028 的标准通过**：7 题各 1 次调用，都拿到了真实输出。L03/L15/B01 的禁止项是 `modify_source/workspace/default-workspace/message`，纯编译从 blocked 变成 `applicable`；L07/L16 没有禁止项，纯编译为 `applicable`；L01/H03 保留了 `modify_source`。监督方抽查了 L03、L07、L01 的原始输出，和报告一致。
+- **监督方自己复跑**：源码哈希 `25723a58…` 和冻结副本一致；判分哈希 `32b4472c…` 没变；和 r12c 相比只有第 66 行不同；定向单测 29/29。typecheck、build 引用的是 Codex 的日志，监督方没有重跑。
+- **发现的问题 1（未验证的回归风险）**：新规则删掉了旧规则里的两句：
+  - 「Only an explicit current-message negation creates a prohibition; explanation/recording/pause/preferences create none」
+  - 「maintaining current state qualifies its request, not a transition or segment」（被压缩成一个 `state`）
+  新规则只覆盖了「否定的流程动作」和「解释 / 记住 / 继续不推 `modify_source`」，**没有覆盖「维持暂停、偏好不产生禁止项、不另成段」**。这两句保护的正是 H02（「仍然保持暂停……请说明理由」）和 V02（「先维持暂停，另外请记住……」）。H02 就是 R5 里在 blocked 和 applicable 之间来回变的那道题，属于问题 ①。M-028 没有重跑 H02/V02，这是监督方设计 M-028 时漏掉的回归题。
+- **发现的问题 2（影响小）**：L01/H03 的 `requestedEffects` 目标从 `source/null` 变成了 `workspace/default-workspace`，示例形状被模型套用到了效果上。纯编译结果没变（仍是 `needs_clarification / EFFECT_TARGET_UNRESOLVED`），而且效果只是提议、授权由服务端决定，所以不构成越权，但请求的范围变宽了。
+- 小问题：报告里 L0 总字符 3809 和 M-023 记录的 4171 口径不同。可靠的数字是这一条规则 −5，满足净增 ≤ 0。
+- 结论：M-028 达到了它设定的目标，可以采用 r12f；但在 H02/V02 上可能有回归，没有验证。
+
+## M-029 复核
+
+- 执行合规：2 次调用，都拿到了真实输出；没有改任何代码或规则；监督方核对了原始 JSONL，和报告一致。
+- **V02 确认退步，原因和删掉的规则对得上**：「先维持暂停」被拆成独立的 `pause` 段，加上 `record_information`，一共 2 段，编译为 `MULTI_SEGMENT_CONFIRMATION_REQUIRED` + `CONTROL_ACTION_NOT_AUTHORIZED`。r12c 上是 1 段、`applicable`。这正是被删掉的「maintaining current state qualifies its request, not a transition or segment」所防的情况，也是 R5 基线在这题上的老失败方式，r12f 把它带回来了。只有 1 个样本，因果没有严格证实，但方向一致。
+- **H02 未达标，但原因不是被删的规则**：仍是 1 段、`answer_in_chat`、没有禁止项，「保持暂停」也没有另成一段，被删规则要防的问题都没出现。失败是因为模型多写了一条 `missingFields`（「令牌有效期的具体设置未提供」），编译成了 `needs_clarification / INTENT_AMBIGUOUS`。这和 R5 里 H02 在不同结果之间来回变是同一类采样波动，不能算在 r12f 头上，也不能排除。
+- 禁止项那部分担心没有出现：两题都没有禁止项。
+- 按 D1/D2：不再改第三次，V02/H02 记为已知限制。r12f 修好了 5 题（blocked → applicable），退步 1 题（V02），另有 1 题（H02）未达标，总体比 r12c 好，保留 r12f。

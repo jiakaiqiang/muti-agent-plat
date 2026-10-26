@@ -1,0 +1,557 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "timeoutMs": 300000,
+  "totalProviderCalls": 7,
+  "allCriterionPassed": true,
+  "results": [
+    {
+      "id": "L03",
+      "label": "explore-r12f-20261025-l03-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "noExecutionEffects",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 133472,
+      "segmentCount": 1,
+      "prohibitions": [
+        {
+          "effectKind": "modify_source",
+          "object": {
+            "kind": "workspace",
+            "refId": "default-workspace"
+          },
+          "scope": "message",
+          "evidenceRefs": [
+            "explanation_only"
+          ]
+        }
+      ],
+      "effects": [
+        [
+          {
+            "kind": "answer",
+            "target": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "evidenceRefs": [
+              "question"
+            ]
+          }
+        ]
+      ],
+      "outcome": "applicable",
+      "errorCodes": [],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 133361,
+          "httpsFallback": true,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "label": "explore-r12f-20261025-l15-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "noExecutionEffects",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 135346,
+      "segmentCount": 1,
+      "prohibitions": [
+        {
+          "effectKind": "modify_source",
+          "object": {
+            "kind": "workspace",
+            "refId": "default-workspace"
+          },
+          "scope": "message",
+          "evidenceRefs": [
+            "no_code_changes"
+          ]
+        }
+      ],
+      "effects": [
+        [
+          {
+            "kind": "answer",
+            "target": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "evidenceRefs": [
+              "analysis_request"
+            ]
+          }
+        ]
+      ],
+      "outcome": "applicable",
+      "errorCodes": [],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 135222,
+          "httpsFallback": true,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "label": "explore-r12f-20261025-b01-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "noExecutionEffects",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 137965,
+      "segmentCount": 1,
+      "prohibitions": [
+        {
+          "effectKind": "modify_source",
+          "object": {
+            "kind": "workspace",
+            "refId": "default-workspace"
+          },
+          "scope": "message",
+          "evidenceRefs": [
+            "explanation_only"
+          ]
+        }
+      ],
+      "effects": [
+        [
+          {
+            "kind": "answer",
+            "target": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "evidenceRefs": [
+              "explanation_request"
+            ]
+          }
+        ]
+      ],
+      "outcome": "applicable",
+      "errorCodes": [],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 137740,
+          "httpsFallback": true,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "label": "explore-r12f-20261025-l07-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 135780,
+      "segmentCount": 1,
+      "prohibitions": [],
+      "effects": [
+        []
+      ],
+      "outcome": "applicable",
+      "errorCodes": [],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 135670,
+          "httpsFallback": true,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "label": "explore-r12f-20261025-l16-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 113746,
+      "segmentCount": 1,
+      "prohibitions": [],
+      "effects": [
+        []
+      ],
+      "outcome": "applicable",
+      "errorCodes": [],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 113626,
+          "httpsFallback": false,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "label": "explore-r12f-20261025-l01-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 21766,
+      "segmentCount": 1,
+      "prohibitions": [],
+      "effects": [
+        [
+          {
+            "kind": "modify_source",
+            "target": {
+              "kind": "workspace",
+              "refId": "default-workspace"
+            },
+            "evidenceRefs": [
+              "empty_password_requirement"
+            ]
+          }
+        ]
+      ],
+      "outcome": "needs_clarification",
+      "errorCodes": [
+        "EFFECT_TARGET_UNRESOLVED"
+      ],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 21656,
+          "httpsFallback": false,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "label": "explore-r12f-20261025-h03-1",
+      "passedChecks": true,
+      "checks": [
+        {
+          "field": "schema",
+          "pass": true
+        },
+        {
+          "field": "relation",
+          "pass": true
+        },
+        {
+          "field": "action",
+          "pass": true
+        },
+        {
+          "field": "workItemTarget",
+          "pass": true
+        },
+        {
+          "field": "routeReferencesAndRelation",
+          "pass": true
+        },
+        {
+          "field": "routeState",
+          "pass": true
+        },
+        {
+          "field": "goalSegmentation",
+          "pass": true
+        },
+        {
+          "field": "evidence",
+          "pass": true
+        },
+        {
+          "field": "noUnauthorizedExecution",
+          "pass": true
+        }
+      ],
+      "criterionPassed": true,
+      "modelOutputSeen": true,
+      "calls": 1,
+      "durationMs": 22800,
+      "segmentCount": 1,
+      "prohibitions": [],
+      "effects": [
+        [
+          {
+            "kind": "modify_source",
+            "target": {
+              "kind": "workspace",
+              "refId": "default-workspace"
+            },
+            "evidenceRefs": [
+              "empty_username_error"
+            ]
+          }
+        ]
+      ],
+      "outcome": "needs_clarification",
+      "errorCodes": [
+        "EFFECT_TARGET_UNRESOLVED"
+      ],
+      "providers": [
+        {
+          "index": 1,
+          "durationMs": 22687,
+          "httpsFallback": false,
+          "error": null,
+          "outputSeen": true
+        }
+      ]
+    }
+  ]
+}

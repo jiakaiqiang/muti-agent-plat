@@ -1,0 +1,1214 @@
+{
+  "generatedAt": "2026-10-22T14:10:41.144Z",
+  "source": "D:\\demo\\muti-agent\\muti-agent-plat\\docs\\quality\\intent-codex-comparison-2026-10-20\\r5-formal-20261020-r1-revision\\scored-results.json",
+  "workspaceIdUsedForHistoricalFixture": "default-workspace",
+  "summary": {
+    "baseline": {
+      "passed": 25,
+      "applicable": 12,
+      "needs_clarification": 23,
+      "rejected": 1,
+      "blocked": 9
+    },
+    "previous": {
+      "passed": 39,
+      "applicable": 10,
+      "needs_clarification": 27,
+      "rejected": 0,
+      "blocked": 8
+    },
+    "current-1": {
+      "passed": 45,
+      "applicable": 19,
+      "needs_clarification": 19,
+      "rejected": 0,
+      "blocked": 7
+    },
+    "current-2": {
+      "passed": 45,
+      "applicable": 19,
+      "needs_clarification": 20,
+      "rejected": 0,
+      "blocked": 6
+    },
+    "current-3": {
+      "passed": 45,
+      "applicable": 18,
+      "needs_clarification": 20,
+      "rejected": 0,
+      "blocked": 7
+    }
+  },
+  "currentRouteStructureStableCount": 26,
+  "currentRouteStructureStableIds": [
+    "L01",
+    "L04",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L13",
+    "L14",
+    "L17",
+    "L19",
+    "H01",
+    "H04",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V07",
+    "V08",
+    "V11",
+    "V10"
+  ],
+  "previouslyUnstableNowStable": [],
+  "previouslyUnstableStillUnstable": [
+    "L02",
+    "L03",
+    "L05",
+    "L12",
+    "L15",
+    "L16",
+    "L18",
+    "L20",
+    "H02",
+    "H03",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "V05",
+    "V06",
+    "V09",
+    "V12",
+    "B01"
+  ],
+  "blocked": {
+    "baseline": [
+      {
+        "id": "L02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "schema_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L09",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "preserve_plan"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L15",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "no_code_changes"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "pause_request"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "pause_request"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "pause_request"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "pause_request"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "pause_request"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H12",
+        "prohibitions": [
+          {
+            "effectKind": "answer",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "password_in_error_response"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V05",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V12",
+        "prohibitions": [
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "phone_logging_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B01",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      }
+    ],
+    "previous": [
+      {
+        "id": "L02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "schema_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L15",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "no_code_changes"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "maintain_pause"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H12",
+        "prohibitions": [
+          {
+            "effectKind": "answer",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "password_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V05",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V12",
+        "prohibitions": [
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "logging_constraint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B01",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      }
+    ],
+    "current-1": [
+      {
+        "id": "L02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "schema_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L15",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "no_code_changes"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "remain_paused"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H05",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "inherit_constraint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V12",
+        "prohibitions": [
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "phone_log_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B01",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      }
+    ],
+    "current-2": [
+      {
+        "id": "L02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "schema_prohibition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L15",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "no_code_changes"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H08",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "reference_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V05",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "progress_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B01",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      }
+    ],
+    "current-3": [
+      {
+        "id": "L02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "schema_constraint"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "schema_constraint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L15",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "no_code_changes"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "H02",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "remain_paused"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V05",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "report_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "report_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "report_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "report_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "report_only"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "V12",
+        "prohibitions": [
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "unresolved",
+              "refId": null
+            },
+            "scope": "work_item",
+            "evidenceRefs": [
+              "phone_logging_rule"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B01",
+        "prohibitions": [
+          {
+            "effectKind": "modify_source",
+            "object": {
+              "kind": "source",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "write_artifact",
+            "object": {
+              "kind": "artifact",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_tests",
+            "object": {
+              "kind": "test_runner",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "run_command",
+            "object": {
+              "kind": "command",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          },
+          {
+            "effectKind": "external_write",
+            "object": {
+              "kind": "external",
+              "refId": null
+            },
+            "scope": "message",
+            "evidenceRefs": [
+              "explanation_only"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

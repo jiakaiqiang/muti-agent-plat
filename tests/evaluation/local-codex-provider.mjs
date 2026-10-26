@@ -10,6 +10,13 @@ export async function startLocalCodexProvider(out) {
   const cwd = await mkdtemp(resolve(tmpdir(), 'intent-real-codex-'));
   const calls = [];
   const cli = process.env.INTENT_EVAL_CODEX_JS ?? resolve(process.env.USERPROFILE, '.local/codex-cli/node_modules/@openai/codex/bin/codex.js');
+  const model = process.env.INTENT_EVAL_CODEX_MODEL;
+  const reasoning = process.env.INTENT_EVAL_CODEX_REASONING;
+  const timeoutMs = 300000;
+  const providerArgs = [cli,'exec','--json','--ephemeral','--skip-git-repo-check','--sandbox','read-only','-C',cwd,'-c','features.shell_tool=false','-c','features.apps=false','-c','mcp_servers.node_repl.enabled=false'];
+  if (model) providerArgs.push('-m',model);
+  if (reasoning) providerArgs.push('-c',`model_reasoning_effort=${reasoning}`);
+  await writeFile(resolve(out,'provider-meta.json'),JSON.stringify({model:model??null,reasoning:reasoning??null,timeoutMs},null,2));
   const server = createServer(async (req, res) => {
     if (req.url === '/v1/models') { res.end(JSON.stringify({data:[{id:'local-codex'}]})); return; }
     if (req.url !== '/v1/chat/completions') { res.writeHead(404).end(); return; }
@@ -20,12 +27,11 @@ export async function startLocalCodexProvider(out) {
     calls.push(record);
     console.log(JSON.stringify({providerCall:index,event:'codex_started'}));
     const prompt = 'Process the following application messages as an intent classifier. Return only the requested JSON. Do not use tools, inspect files, or execute commands.\n' + request.messages.map(m=>`<${m.role}>\n${typeof m.content === 'string' ? m.content : JSON.stringify(m.content)}\n</${m.role}>`).join('\n');
-    const args = [cli,'exec','--json','--ephemeral','--skip-git-repo-check','--sandbox','read-only','-C',cwd,'-c','features.shell_tool=false','-c','features.apps=false','-c','mcp_servers.node_repl.enabled=false','-'];
     try {
       const result = await new Promise((resolvePromise,reject) => {
-        const child=spawn(process.execPath,args,{cwd,windowsHide:true,stdio:['pipe','pipe','pipe']});
+        const child=spawn(process.execPath,[...providerArgs,'-'],{cwd,windowsHide:true,stdio:['pipe','pipe','pipe']});
         let stdout='',stderr='';
-        const timer=setTimeout(()=>{child.kill();reject(Error('CODEX_EVALUATION_TIMEOUT'));},150000);
+        const timer=setTimeout(()=>{child.kill();reject(Error(`CODEX_EVALUATION_TIMEOUT: ${stderr.slice(-1000)}`));},timeoutMs);
         child.stdout.on('data',x=>{stdout+=x;void appendFile(resolve(out,`provider-${index}.jsonl`),x);}); child.stderr.on('data',x=>stderr+=x);
         child.on('error',e=>{clearTimeout(timer);reject(e);});
         child.on('close',code=>{clearTimeout(timer);resolvePromise({code,stdout,stderr});});

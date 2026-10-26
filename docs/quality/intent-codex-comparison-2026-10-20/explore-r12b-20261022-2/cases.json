@@ -1,0 +1,19 @@
+[
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "relation": "same_requirement",
+    "id": "B01",
+    "feature": "大会话预算边界",
+    "large": true,
+    "message": "请解释当前登录模块为什么采用现有的令牌过期策略，只作说明。",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "answer_in_chat"
+      ],
+      "multi": false,
+      "readOnly": true
+    }
+  }
+]

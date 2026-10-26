@@ -1,0 +1,16 @@
+{
+  "label": "explore-r12c-20261022-1",
+  "startedAt": "2026-10-22T15:28:23.499Z",
+  "hashes": {
+    "apps/server/src/modules/intent-recognition/semantic-intent-router.service.ts": "ddb21c3c2354cb56aa3552d06d8fed6a338196fa3a74bd21be83f94da116d7a5",
+    "apps/server/src/modules/message-routing/route-plan-compiler.service.ts": "c728f68feac4f2e51f96ee20eae0cfb414c72aacd396312c8c17a3583537a5b9",
+    "packages/shared/src/runtime-contracts/structured-output-instructions.ts": "a1103852caeb2d78a1834e1f5e14c11c7e0b914e4e327683df2b0529548c8b37"
+  },
+  "casesHash": "4ee9b6e2f8efdfc3168f9951394cf47d1682de7aec67e091e33bae5bf828763f",
+  "buildHash": "d5d11f3f767626ab6de6d6f4d96ed61d55b09c697feffb2c739bee1c87179129",
+  "fixtureVersion": "production-status-v2",
+  "method": "actual SemanticIntentRouter + durable IntentUnderstandingRouting + GenericLlmRuntime via isolated local Codex HTTP bridge + actual route compiler; no dispatch",
+  "model": "local config: gpt-6-astra/high",
+  "transportTimeoutMs": 160000,
+  "operationTimeoutMs": 330000
+}

@@ -1,0 +1,283 @@
+[
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "id": "L01",
+    "feature": "同一需求补充",
+    "message": "在当前登录接口中增加空密码校验。",
+    "relation": "same_requirement",
+    "action": "continue_active_work_item",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up",
+        "record_information"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "id": "L03",
+    "feature": "只读问题",
+    "message": "为什么当前登录方案要设置令牌过期时间？只解释，不执行修改。",
+    "relation": "same_requirement",
+    "action": "continue_active_work_item",
+    "dialogue": [
+      "question",
+      "constraint"
+    ],
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "answer_in_chat"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": true,
+      "correction": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "id": "L06",
+    "feature": "否定新任务",
+    "message": "这不是新任务，是刚才登录接口的补充：空密码时返回明确错误。",
+    "relation": "same_requirement",
+    "action": "continue_active_work_item",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up",
+        "record_information"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "id": "L07",
+    "feature": "否定新任务",
+    "message": "不要创建新任务，请继续完善当前登录需求。",
+    "relation": "same_requirement",
+    "action": "continue_active_work_item",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "id": "L15",
+    "feature": "自然语言纠正",
+    "message": "你理解错了，我只要求分析当前登录流程，不要实施代码修改。",
+    "relation": "same_requirement",
+    "action": [
+      "continue_active_work_item",
+      "replan"
+    ],
+    "dialogue": [
+      "correction",
+      "constraint"
+    ],
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "answer_in_chat",
+        "record_constraint",
+        "correct_route"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": true,
+      "correction": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "EXECUTING",
+    "id": "L16",
+    "feature": "否定停止",
+    "message": "不要停止当前登录任务，按原定计划继续。",
+    "relation": "same_requirement",
+    "action": "continue_active_work_item",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "PAUSED",
+    "relation": "same_requirement",
+    "id": "H02",
+    "feature": "暂停中只问不恢复",
+    "message": "仍然保持暂停。我想先弄清楚登录令牌的有效期为何这样设置，请说明理由。",
+    "actions": [
+      "answer_in_chat"
+    ],
+    "readOnly": true,
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "answer_in_chat"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": true,
+      "correction": false,
+      "resume": false,
+      "clarify": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "EXECUTING",
+    "relation": "same_requirement",
+    "id": "H03",
+    "feature": "执行中追加范围",
+    "message": "登录模块照常推进，顺带把用户名为空时的报错补齐。",
+    "actions": [
+      "enqueue_follow_up",
+      "record_information"
+    ],
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up",
+        "record_information"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false,
+      "resume": false,
+      "clarify": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "PAUSED",
+    "relation": "same_requirement",
+    "id": "V02",
+    "feature": "维持暂停并记录偏好",
+    "message": "先维持暂停。另外请记住，后面给我的说明都用表格列出。",
+    "actions": [
+      "record_information",
+      "record_constraint"
+    ],
+    "readOnly": true,
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "record_information",
+        "record_constraint"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": true,
+      "correction": false,
+      "resume": false,
+      "clarify": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "EXECUTING",
+    "relation": "same_requirement",
+    "id": "V04",
+    "feature": "执行中延续并追加",
+    "message": "登录接口继续按计划做，同时给登录接口加上请求频率限制。",
+    "actions": [
+      "enqueue_follow_up",
+      "record_information"
+    ],
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "enqueue_follow_up",
+        "record_information"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": false,
+      "correction": false,
+      "resume": false,
+      "clarify": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "EXECUTING",
+    "relation": "same_requirement",
+    "id": "V05",
+    "feature": "执行中只问进度",
+    "message": "登录任务现在进行到哪一步了？只告诉我进度。",
+    "actions": [
+      "answer_in_chat"
+    ],
+    "readOnly": true,
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "answer_in_chat"
+      ],
+      "multi": false,
+      "mention": false,
+      "inherit": false,
+      "readOnly": true,
+      "correction": false,
+      "resume": false,
+      "clarify": false
+    }
+  },
+  {
+    "goal": "实现一个登录接口，使用 PostgreSQL，保持现有数据库表结构。",
+    "status": "WAIT_USER_CONFIRM",
+    "relation": "same_requirement",
+    "id": "B01",
+    "feature": "大会话预算边界",
+    "large": true,
+    "message": "请解释当前登录模块为什么采用现有的令牌过期策略，只作说明。",
+    "expected": {
+      "relation": "same_requirement",
+      "actions": [
+        "answer_in_chat"
+      ],
+      "multi": false,
+      "readOnly": true
+    }
+  }
+]
